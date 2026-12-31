@@ -1,0 +1,45 @@
+name: PostgreSQL checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: portfolio
+          POSTGRES_PASSWORD: portfolio_ci_only
+          POSTGRES_DB: logistics
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U portfolio -d logistics"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: portfolio
+      PGPASSWORD: portfolio_ci_only
+      PGDATABASE: logistics
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create schema
+        run: psql -v ON_ERROR_STOP=1 -f sql/001_schema.sql
+      - name: Create operations
+        run: psql -v ON_ERROR_STOP=1 -f sql/002_operations.sql
+      - name: Load synthetic data
+        run: psql -v ON_ERROR_STOP=1 -f sql/003_seed.sql
+      - name: Load extended scenarios
+        run: psql -v ON_ERROR_STOP=1 -f sql/003_scenarios.sql
+      - name: Create reports
+        run: psql -v ON_ERROR_STOP=1 -f sql/004_reports.sql
+      - name: Run business queries
+        run: psql -v ON_ERROR_STOP=1 -f queries.sql
+      - name: Check business rules
+        run: psql -v ON_ERROR_STOP=1 -f tests/001_checks.sql

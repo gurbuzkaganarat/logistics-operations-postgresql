@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.pg_test/
+.pg_test.log
+.local_pg/
+.local_pg.log
+__pycache__/
+*.pyc
+*.log

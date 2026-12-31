@@ -1,0 +1,6 @@
+order_id,ordered_at,customer_id,customer_name,customer_email,shipping_city,shipping_district,shipping_address,product_sku,product_name,quantity,unit_price_try,shipment_code,carrier,shipment_status
+1001,2026-12-02,C001,Ayşe Demir,ayse@example.test,İstanbul,Kadıköy,Örnek Sokak 12,SKU-101,Kablosuz Fare,2,450.00,KRG-1001,Yurtiçi,Hazırlanıyor
+1001,2026-12-02,C001,Ayşe Demir,ayse@example.test,İstanbul,Kadıköy,Örnek Sokak 12,SKU-205,USB-C Adaptör,1,320.00,KRG-1001,Yurtiçi,Hazırlanıyor
+1002,2026-12-03,C002,Mehmet Kaya,mehmet@example.test,Ankara,Çankaya,Deneme Caddesi 8,SKU-101,Kablosuz Fare,1,450.00,KRG-1002,Aras,Yolda
+1003,2026-12-04,C001,Ayşe Demir,ayse@example.test,İstanbul,Kadıköy,Örnek Sokak 12,SKU-205,USB-C Adaptör,2,320.00,KRG-1003,Yurtiçi,Teslim edildi
+1003,2026-12-04,C001,Ayşe Demir,ayse@example.test,İstanbul,Kadıköy,Örnek Sokak 12,SKU-310,Çanta,1,780.00,KRG-1003,Yurtiçi,Teslim edildi
